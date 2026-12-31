@@ -377,7 +377,7 @@
       <div class="stat reveal"><span class="stat-num">2015</span><span class="stat-label">加入 GitHub</span></div>
       <div class="stat reveal" style="--d: 60ms"><span class="stat-num" data-live="repos">12</span><span class="stat-label">公开仓库</span></div>
       <div class="stat reveal" style="--d: 120ms"><span class="stat-num">6</span><span class="stat-label">收获 Star</span></div>
-      <div class="stat reveal" style="--d: 180ms"><span class="stat-num">196</span><span class="stat-label">累计贡献</span></div>
+      <div class="stat reveal" style="--d: 180ms"><span class="stat-num" data-live="followers">10</span><span class="stat-label">关注者</span></div>
     </div>
   </section>
 
@@ -635,6 +635,9 @@
       if (!user) return;
       document.querySelectorAll('[data-live="repos"]').forEach(function (el) {
         el.textContent = user.public_repos;
+      });
+      document.querySelectorAll('[data-live="followers"]').forEach(function (el) {
+        el.textContent = user.followers;
       });
     })
     .catch(function () {});
