@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trazen · 把系统做稳，把想法做成能跑起来的东西</title>
+<meta name="description" content="Trazen 的个人主页：后端工程师，10 年 Java / Spring Cloud 微服务经验，最近专注 AI 编程工具——agentverdict、pocketclaude、dsh-cuckoo。" />
+<meta name="theme-color" content="#070b14" />
+<meta property="og:title" content="Trazen · Backend Engineer · AI Coding Tools" />
+<meta property="og:description" content="10 年 Java / Spring Cloud 后端经验，最近在给 AI 编程工具造轮子。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpath d='M16 20h32v8H36v22h-8V28H16z' fill='%232dd4bf'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-soft: #0a101d;
+    --panel: #0d1424;
+    --panel-2: #111a2e;
+    --line: rgba(148, 163, 184, 0.14);
+    --line-strong: rgba(148, 163, 184, 0.3);
+    --text: #e8eef8;
+    --muted: #98a6bc;
+    --faint: #6b7a92;
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.12);
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+    --blue: #60a5fa;
+    --rose: #fb7185;
+    --radius: 16px;
+    --max: 1120px;
+    --sans: "Inter", "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(900px 520px at 82% -8%, rgba(45, 212, 191, 0.14), transparent 62%),
+      radial-gradient(820px 560px at -8% 32%, rgba(167, 139, 250, 0.13), transparent 60%),
+      radial-gradient(700px 500px at 60% 105%, rgba(96, 165, 250, 0.08), transparent 62%);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 35%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 35%, transparent 82%);
+    pointer-events: none;
+  }
+  ::selection { background: rgba(45, 212, 191, 0.28); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  p { margin: 0; }
+  h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.02em; }
+  .mono { font-family: var(--mono); }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+  .skip {
+    position: absolute; left: 16px; top: -60px; z-index: 100;
+    padding: 10px 16px; border-radius: 10px; background: var(--teal); color: #04211d;
+    font-weight: 700; transition: top 0.2s var(--ease);
+  }
+  .skip:focus { top: 12px; }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(7, 11, 20, 0.72);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+  }
+  .nav.is-scrolled { border-bottom-color: var(--line); background: rgba(7, 11, 20, 0.88); }
+  .nav-inner { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+  .brand-mark {
+    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(167, 139, 250, 0.22));
+    border: 1px solid rgba(45, 212, 191, 0.4); color: var(--teal); font-weight: 700;
+  }
+  .nav-links { display: flex; gap: 4px; margin-left: auto; }
+  .nav-links a {
+    padding: 7px 13px; border-radius: 999px; font-size: 14px; color: var(--muted);
+    transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(148, 163, 184, 0.08); }
+  .nav-links a[aria-current="true"] { color: var(--teal); background: var(--teal-soft); }
+  .nav-gh {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--line-strong); font-family: var(--mono); font-size: 13px; color: var(--text);
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .nav-gh:hover { border-color: rgba(45, 212, 191, 0.6); color: var(--teal); background: var(--teal-soft); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 84px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 56px; align-items: center; }
+  .hero-grid > * { min-width: 0; }
+  .prompt { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--faint); margin-bottom: 22px; }
+  .prompt-path { color: var(--teal); }
+  .prompt-caret {
+    width: 8px; height: 17px; border-radius: 2px; background: var(--teal);
+    animation: blink 1.15s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  h1 { font-size: clamp(2.05rem, 5.2vw, 3.85rem); font-weight: 800; letter-spacing: -0.035em; }
+  h1 .hl {
+    background: linear-gradient(100deg, #5eead4 0%, #7dd3fc 48%, #a78bfa 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    white-space: nowrap;
+  }
+  .lede { margin-top: 26px; max-width: 36em; font-size: 1.075rem; color: var(--muted); line-height: 1.85; }
+  .lede strong { color: var(--text); font-weight: 650; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
+    font-size: 15px; font-weight: 600; border: 1px solid transparent;
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .btn:active { transform: translateY(1px) scale(0.99); }
+  .btn-primary { background: var(--teal); color: #04211d; box-shadow: 0 12px 30px -14px rgba(45, 212, 191, 0.7); }
+  .btn-primary:hover { background: #5eead4; box-shadow: 0 16px 36px -14px rgba(45, 212, 191, 0.8); }
+  .btn-ghost { border-color: var(--line-strong); color: var(--text); background: rgba(17, 26, 46, 0.5); }
+  .btn-ghost:hover { border-color: rgba(45, 212, 191, 0.55); color: var(--teal); }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; font-size: 12px; color: var(--faint); }
+  .hero-meta li { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
+  .hero-meta li::before { content: "· "; color: var(--teal); }
+
+  /* terminal */
+  .terminal-wrap { position: relative; min-width: 0; }
+  .terminal-wrap::before {
+    content: ""; position: absolute; inset: -22% -12%; z-index: -1;
+    background: radial-gradient(closest-side, rgba(45, 212, 191, 0.18), transparent 72%);
+    filter: blur(12px); pointer-events: none;
+  }
+  .terminal {
+    border: 1px solid var(--line-strong); border-radius: 18px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(13, 20, 36, 0.96), rgba(8, 13, 25, 0.98));
+    box-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(7, 11, 20, 0.6);
+  }
+  .term-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(17, 26, 46, 0.55); }
+  .term-dots { display: flex; gap: 6px; }
+  .term-dots i { width: 10px; height: 10px; border-radius: 50%; background: #f87171; }
+  .term-dots i:nth-child(2) { background: #fbbf24; }
+  .term-dots i:nth-child(3) { background: #34d399; }
+  .term-title { font-size: 12px; color: var(--faint); }
+  .term-body { margin: 0; padding: 18px 18px 22px; min-height: 286px; font-size: 13px; line-height: 1.95; overflow-x: auto; white-space: pre; max-width: 100%; }
+  .term-line { color: var(--text); }
+  .term-prompt { color: var(--teal); }
+  .term-cmd { color: #e8eef8; }
+  .term-cursor { display: inline-block; width: 7px; height: 14px; margin-left: 2px; vertical-align: -2px; background: var(--teal); animation: blink 1s steps(1) infinite; }
+  .term-out { display: flex; gap: 16px; color: var(--muted); }
+  .term-key { color: #cfe3ff; }
+  .term-val { color: var(--faint); }
+  .term-note { color: var(--muted); }
+  .term-note .accent { color: var(--teal); }
+
+  /* ---------- stats ---------- */
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(10, 16, 29, 0.55); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 26px 24px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat-num { display: block; font-family: var(--mono); font-size: clamp(1.65rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; color: var(--text); line-height: 1.1; }
+  .stat-label { display: block; margin-top: 6px; font-size: 13px; color: var(--faint); }
+
+  /* ---------- sections ---------- */
+  .section { padding: 92px 0 8px; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--teal); letter-spacing: 0.02em; white-space: nowrap; }
+  .eyebrow::after { content: ""; display: inline-block; width: 34px; height: 1px; margin-left: 12px; vertical-align: middle; background: linear-gradient(90deg, rgba(45, 212, 191, 0.7), transparent); }
+  h2 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); font-weight: 750; }
+  .section-sub { margin-top: 10px; color: var(--muted); max-width: 44em; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 44px; align-items: start; }
+  .about-prose p { color: var(--muted); line-height: 1.95; }
+  .about-prose p + p { margin-top: 18px; }
+  .about-prose strong { color: var(--text); font-weight: 600; }
+  .about-prose a { color: var(--teal); border-bottom: 1px solid rgba(45, 212, 191, 0.35); transition: border-color 0.2s var(--ease); }
+  .about-prose a:hover { border-bottom-color: var(--teal); }
+  .now-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, rgba(17, 26, 46, 0.72), rgba(11, 17, 32, 0.72)); }
+  .now-card h3 { font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--faint); margin-bottom: 16px; }
+  .now-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .now-list li:first-child { border-top: 0; padding-top: 0; }
+  .now-dot { flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.12); }
+  .now-dot.violet { background: var(--violet); box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.12); }
+  .now-dot.amber { background: var(--amber); box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.12); }
+  .now-list strong { display: block; font-size: 14.5px; font-weight: 600; }
+  .now-list span { display: block; margin-top: 2px; font-size: 13px; color: var(--faint); line-height: 1.6; }
+
+  /* projects */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .filter {
+    appearance: none; cursor: pointer; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    font-family: var(--sans); font-size: 13.5px; transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .filter:hover { color: var(--text); border-color: var(--line-strong); }
+  .filter[aria-pressed="true"] { color: #04211d; background: var(--teal); border-color: var(--teal); font-weight: 600; }
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+  .project {
+    position: relative; display: flex; flex-direction: column; padding: 22px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(17, 26, 46, 0.78), rgba(11, 17, 32, 0.82));
+    transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+  }
+  .project:hover, .project:focus-within {
+    transform: translateY(-3px); border-color: rgba(45, 212, 191, 0.45);
+    box-shadow: 0 22px 46px -26px rgba(45, 212, 191, 0.45);
+  }
+  .project.is-hidden { display: none; }
+  .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .lang { display: inline-flex; align-items: center; gap: 7px; }
+  .lang-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--teal)); }
+  .stars { color: var(--amber); }
+  .project h3 { font-size: 1.16rem; font-weight: 700; letter-spacing: -0.015em; }
+  .project h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+  .project h3 a { transition: color 0.2s var(--ease); }
+  .project:hover h3 a { color: var(--teal); }
+  .project p { margin-top: 10px; font-size: 14px; line-height: 1.75; color: var(--muted); flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tags li { padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; font-family: var(--mono); font-size: 11px; color: var(--faint); }
+  .project-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-family: var(--mono); font-size: 12px; color: var(--teal); }
+  .project-link svg { transition: transform 0.2s var(--ease); }
+  .project:hover .project-link svg { transform: translate(2px, -2px); }
+
+  /* stack */
+  .stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .stack-group { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(13, 20, 36, 0.55); }
+  .stack-group h3 { display: flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--muted); margin-bottom: 16px; }
+  .stack-group h3 i { width: 7px; height: 7px; border-radius: 50%; background: var(--g, var(--teal)); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13.5px; color: var(--text); background: rgba(17, 26, 46, 0.55); transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease); }
+  .chips li:hover { border-color: rgba(45, 212, 191, 0.45); color: var(--teal); background: var(--teal-soft); }
+
+  /* timeline */
+  .timeline { position: relative; margin-left: 6px; padding-left: 30px; border-left: 1px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 30px 4px; }
+  .timeline li:last-child { padding-bottom: 6px; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -36px; top: 8px; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--teal); box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.12);
+  }
+  .timeline li:nth-child(even)::before { border-color: var(--violet); box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.12); }
+  .t-year { font-family: var(--mono); font-size: 13px; color: var(--teal); }
+  .t-title { margin-top: 4px; font-size: 1.02rem; font-weight: 600; }
+  .timeline p { margin-top: 5px; max-width: 46em; font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+  /* footer */
+  .footer { margin-top: 92px; border-top: 1px solid var(--line); padding: 30px 0 44px; }
+  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
+  .footer a { color: var(--muted); transition: color 0.2s var(--ease); }
+  .footer a:hover { color: var(--teal); }
+  .footer-links { display: flex; gap: 18px; }
+
+  /* reveal */
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); transition-delay: var(--d, 0ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .hero { padding: 60px 0 48px; }
+    .about-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  }
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .nav-gh { margin-left: auto; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat { padding: 20px 16px; }
+    .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .stack-grid { grid-template-columns: minmax(0, 1fr); }
+    .section { padding: 72px 0 8px; }
+    .term-body { min-height: 224px; padding: 14px 12px 18px; font-size: 10.5px; line-height: 1.9; }
+    .term-out { gap: 8px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Trazen 首页">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>trazen</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#about">关于</a>
+      <a href="#projects">项目</a>
+      <a href="#stack">技术栈</a>
+      <a href="#journey">轨迹</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/ty1972873004" target="_blank" rel="noopener">
+      GitHub
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="prompt mono"><span class="prompt-path">~/trazen</span><span>$ whoami</span><span class="prompt-caret" aria-hidden="true"></span></p>
+        <h1>把系统做稳，<br />把想法做成<span class="hl">能跑起来</span>的东西。</h1>
+        <p class="lede">我是 <strong>Trazen</strong>，后端工程师。10 年 Java / Spring Cloud 微服务一线经验，做过认证授权、支付网关、数据同步与商城系统；最近在给 <strong>AI 编程工具</strong>造轮子。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">
+            看看项目
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.5v9M3.5 8L7 11.5 10.5 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/ty1972873004" target="_blank" rel="noopener">
+            GitHub 主页
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <ul class="hero-meta mono" aria-label="技术关键词">
+          <li>Java</li>
+          <li>Spring Cloud</li>
+          <li>TypeScript</li>
+          <li>Go</li>
+          <li>Flutter</li>
+        </ul>
+      </div>
+
+      <div class="terminal-wrap">
+        <div class="terminal" role="img" aria-label="终端演示：Trazen 的活跃项目，包括 agentverdict、pocketclaude、dsh-cuckoo、spring-cloud-oauth2">
+          <div class="term-bar">
+            <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title mono">trazen@github: ~</span>
+          </div>
+          <pre class="term-body mono" id="termBody"><span class="term-line"><span class="term-prompt">$ </span><span class="term-cmd">whoami</span></span>
+<span class="term-out">Trazen — backend engineer · AI coding tools</span>
+<span class="term-line"><span class="term-prompt">$ </span><span class="term-cmd">gh repo list --active</span></span>
+<span class="term-out"><span class="term-key">agentverdict</span><span class="term-val">acceptance receipts for AI agents</span></span>
+<span class="term-out"><span class="term-key">pocketclaude</span><span class="term-val">control Claude Code from your pocket</span></span>
+<span class="term-out"><span class="term-key">dsh-cuckoo</span><span class="term-val">capy models inside DSH</span></span>
+<span class="term-out"><span class="term-key">spring-cloud-oauth2</span><span class="term-val">auth in microservices</span></span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="数据概览">
+    <div class="wrap stats-grid">
+      <div class="stat reveal"><span class="stat-num">2015</span><span class="stat-label">加入 GitHub</span></div>
+      <div class="stat reveal" style="--d: 60ms"><span class="stat-num" data-live="repos">20</span><span class="stat-label">公开仓库</span></div>
+      <div class="stat reveal" style="--d: 120ms"><span class="stat-num">21</span><span class="stat-label">收获 Star</span></div>
+      <div class="stat reveal" style="--d: 180ms"><span class="stat-num">321</span><span class="stat-label">累计贡献</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">about</p>
+        <h2>关于</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-prose reveal">
+          <p>做了十年后端，主线一直是 <strong>Java 与 Spring Cloud</strong>：从 OAuth2 认证授权、聚合支付网关，到数据同步、商城和运维平台，习惯把复杂的东西拆成能跑、能验证、能维护的模块。早些年沉淀的 <a href="https://github.com/ty1972873004/spring-cloud-oauth2" target="_blank" rel="noopener">spring-cloud-oauth2</a>、<a href="https://github.com/ty1972873004/spring-cloud-demo" target="_blank" rel="noopener">spring-cloud-demo</a> 等脚手架，至今还常被 star 和 fork。</p>
+          <p>最近两年把注意力转向 <strong>AI 编程工具</strong>：AI coding agent 写完代码之后，怎么快速确认它改了什么、有没有越界、验证是否可信——这是 <a href="https://github.com/ty1972873004/agentverdict" target="_blank" rel="noopener">agentverdict</a> 想回答的问题；把 Claude Code 和 OpenCode CLI 装进口袋，是 <a href="https://github.com/ty1972873004/pocketclaude" target="_blank" rel="noopener">pocketclaude</a> 在做的事；把免费模型接进 DSH，则交给了 <a href="https://github.com/ty1972873004/dsh-cuckoo" target="_blank" rel="noopener">dsh-cuckoo</a>。</p>
+          <p>这个主页和我的 GitHub 仓库都保持精简：只留下还在维护的项目，以及有星标、被 fork、值得沉淀的作品。</p>
+        </div>
+        <aside class="now-card reveal" style="--d: 100ms" aria-label="当前在做">
+          <h3>// now</h3>
+          <ul class="now-list">
+            <li>
+              <span class="now-dot" aria-hidden="true"></span>
+              <div><strong>agentverdict</strong><span>给 AI coding agent 出验收回执</span></div>
+            </li>
+            <li>
+              <span class="now-dot violet" aria-hidden="true"></span>
+              <div><strong>pocketclaude</strong><span>手机远程控制 Claude Code / OpenCode</span></div>
+            </li>
+            <li>
+              <span class="now-dot amber" aria-hidden="true"></span>
+              <div><strong>dsh-cuckoo</strong><span>把免费模型接进 DSH 的插件</span></div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">projects</p>
+        <h2>项目</h2>
+      </div>
+      <p class="section-sub reveal">在做的、被 star 的、值得留下的，都在这了。</p>
+      <div class="filters reveal" role="group" aria-label="按类别筛选项目" style="margin-top: 26px">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI 编程工具</button>
+        <button class="filter" type="button" data-filter="micro" aria-pressed="false">微服务与认证</button>
+        <button class="filter" type="button" data-filter="tools" aria-pressed="false">脚手架与工具</button>
+      </div>
+
+      <div class="projects" id="projectGrid">
+        <article class="project reveal" data-cat="ai">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#3178c6"></i>TypeScript</span>
+            <span class="stars mono" aria-label="0 stars">☆ 0</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/agentverdict" target="_blank" rel="noopener">agentverdict</a></h3>
+          <p>给 AI coding agent 的改动出一份十秒能读完的验收回执：改了什么、是否越界、验证了什么。</p>
+          <ul class="tags"><li>CLI</li><li>GitHub Actions</li><li>Code Review</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="ai" style="--d: 60ms">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#38bdf8"></i>Dart · Go</span>
+            <span class="stars mono" aria-label="0 stars">☆ 0</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/pocketclaude" target="_blank" rel="noopener">pocketclaude</a></h3>
+          <p>装在口袋里的远程 AI 编程终端：Flutter 客户端 + Go Agent + 中继，端到端加密，扫码配对。</p>
+          <ul class="tags"><li>Flutter</li><li>Go</li><li>WebSocket</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="ai" style="--d: 120ms">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#2dd4bf"></i>DSH Plugin</span>
+            <span class="stars mono" aria-label="0 stars">☆ 0</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/dsh-cuckoo" target="_blank" rel="noopener">dsh-cuckoo</a></h3>
+          <p>把 capy 的免费模型接进 DSH（DeepSeek Harness）：多账号路由、Cuko API 网关和内置管理面板。</p>
+          <ul class="tags"><li>Node.js</li><li>DSH</li><li>Admin Panel</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="micro">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#f59e0b"></i>Java</span>
+            <span class="stars mono" aria-label="6 stars">★ 6</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/spring-cloud-oauth2" target="_blank" rel="noopener">spring-cloud-oauth2</a></h3>
+          <p>Spring Cloud OAuth2 微服务认证授权：认证服务、资源服务、注册中心与 Feign 调用 token 传递示例。</p>
+          <ul class="tags"><li>Spring Cloud</li><li>OAuth2</li><li>Eureka</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="micro" style="--d: 60ms">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#f59e0b"></i>Java</span>
+            <span class="stars mono" aria-label="3 stars">★ 3</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/spring-security-oauth2-demo" target="_blank" rel="noopener">spring-security-oauth2-demo</a></h3>
+          <p>Spring Security OAuth2 实战示例，配合 spring-cloud-oauth2 理解认证授权流程。</p>
+          <ul class="tags"><li>Spring Security</li><li>OAuth2</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="micro" style="--d: 120ms">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#f59e0b"></i>Java</span>
+            <span class="stars mono" aria-label="1 star">★ 1</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/spring-cloud-demo" target="_blank" rel="noopener">spring-cloud-demo</a></h3>
+          <p>结合博客文档的 Spring Cloud 演示工程，被 fork 5 次，适合照着搭第一套微服务。</p>
+          <ul class="tags"><li>Spring Cloud</li><li>Demo</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="micro">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#f59e0b"></i>Java</span>
+            <span class="stars mono" aria-label="1 star">★ 1</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/spring-cloud-config" target="_blank" rel="noopener">spring-cloud-config</a></h3>
+          <p>Spring Cloud Config 配置中心实践，包含配置仓库与客户端接入示例。</p>
+          <ul class="tags"><li>Spring Cloud</li><li>Config</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="micro" style="--d: 60ms">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#f59e0b"></i>Java</span>
+            <span class="stars mono" aria-label="0 stars">☆ 0</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/easyShiro" target="_blank" rel="noopener">easyShiro</a></h3>
+          <p>Shiro + Spring Boot + MyBatis 实现登录与权限管理，用 AOP 自定义注解做鉴权。</p>
+          <ul class="tags"><li>Shiro</li><li>Spring Boot</li><li>MyBatis</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="tools" style="--d: 120ms">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#f59e0b"></i>Java</span>
+            <span class="stars mono" aria-label="4 stars">★ 4</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/ssm_dubbo" target="_blank" rel="noopener">ssm_dubbo</a></h3>
+          <p>SSM + Dubbo 分布式开发脚手架，代码简洁、架构清晰，适合学习和直接用于项目。</p>
+          <ul class="tags"><li>Dubbo</li><li>SSM</li><li>Scaffold</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="tools">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#f59e0b"></i>Java</span>
+            <span class="stars mono" aria-label="2 stars">★ 2</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/routingDataSource" target="_blank" rel="noopener">routingDataSource</a></h3>
+          <p>Spring MVC + MyBatis + Druid 实现动态数据源切换与泛型接口设计。</p>
+          <ul class="tags"><li>MyBatis</li><li>Druid</li><li>Datasource</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="tools" style="--d: 60ms">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#f59e0b"></i>Java</span>
+            <span class="stars mono" aria-label="3 stars">★ 3</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/ActiveMQ_Spring" target="_blank" rel="noopener">ActiveMQ_Spring</a></h3>
+          <p>Spring 整合 ActiveMQ 的入门示例，消息队列接入的最小可用参考。</p>
+          <ul class="tags"><li>ActiveMQ</li><li>Spring</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="tools" style="--d: 120ms">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#94a3b8"></i>draw.io</span>
+            <span class="stars mono" aria-label="0 stars">☆ 0</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/diagram" target="_blank" rel="noopener">diagram</a></h3>
+          <p>架构图、时序图、流程图的 draw.io 存档，把画过的图留在版本库里。</p>
+          <ul class="tags"><li>Architecture</li><li>draw.io</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+
+        <article class="project reveal" data-cat="tools">
+          <div class="project-top">
+            <span class="lang"><i class="lang-dot" style="--c:#94a3b8"></i>Markdown</span>
+            <span class="stars mono" aria-label="0 stars">☆ 0</span>
+          </div>
+          <h3><a href="https://github.com/ty1972873004/iodraw-files" target="_blank" rel="noopener">iodraw-files</a></h3>
+          <p>iodraw 在线绘图的文件格式说明：流程图、思维导图、甘特图、白板、代码绘图与图表。</p>
+          <ul class="tags"><li>Diagram</li><li>Format</li></ul>
+          <span class="project-link" aria-hidden="true">查看仓库 <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">stack</p>
+        <h2>技术栈</h2>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-group reveal" style="--g:#f59e0b">
+          <h3><i aria-hidden="true"></i>后端</h3>
+          <ul class="chips">
+            <li>Java</li><li>Spring Boot</li><li>Spring Cloud</li><li>MyBatis</li><li>Dubbo</li><li>Shiro</li><li>OAuth2</li><li>REST</li>
+          </ul>
+        </div>
+        <div class="stack-group reveal" style="--g:#2dd4bf; --d: 60ms">
+          <h3><i aria-hidden="true"></i>数据与中间件</h3>
+          <ul class="chips">
+            <li>MySQL</li><li>Redis</li><li>Kafka</li><li>Elasticsearch</li><li>ZooKeeper</li><li>ActiveMQ</li><li>Canal</li><li>DataX</li>
+          </ul>
+        </div>
+        <div class="stack-group reveal" style="--g:#a78bfa">
+          <h3><i aria-hidden="true"></i>客户端与前端</h3>
+          <ul class="chips">
+            <li>Flutter</li><li>Dart</li><li>Vue</li><li>HTML / CSS</li><li>Vite</li>
+          </ul>
+        </div>
+        <div class="stack-group reveal" style="--g:#60a5fa; --d: 60ms">
+          <h3><i aria-hidden="true"></i>语言与工具</h3>
+          <ul class="chips">
+            <li>TypeScript</li><li>Node.js</li><li>Go</li><li>Python</li><li>Docker</li><li>Linux</li><li>Git</li><li>GitHub Actions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="journey">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">journey</p>
+        <h2>开源轨迹</h2>
+      </div>
+      <ol class="timeline">
+        <li class="reveal">
+          <span class="t-year">2015</span>
+          <h3 class="t-title">加入 GitHub</h3>
+          <p>开始把学习笔记和练手项目放到 GitHub 上。</p>
+        </li>
+        <li class="reveal">
+          <span class="t-year">2017 — 2019</span>
+          <h3 class="t-title">微服务与支付系统集中期</h3>
+          <p>tpay、payment、ssm_dubbo、routingDataSource、ActiveMQ_Spring 等项目陆续落地，覆盖支付、数据源、消息队列与分布式脚手架。</p>
+        </li>
+        <li class="reveal">
+          <span class="t-year">2020</span>
+          <h3 class="t-title">Spring Cloud / OAuth2 系列脚手架</h3>
+          <p>输出 spring-cloud-oauth2、spring-security-oauth2-demo、spring-cloud-demo、spring-cloud-config 与 easyShiro，开始收到 star 和 fork。</p>
+        </li>
+        <li class="reveal">
+          <span class="t-year">2024 — 2025</span>
+          <h3 class="t-title">整理绘图与文档资产</h3>
+          <p>维护 iodraw-files 文件格式说明，把架构图、时序图沉淀到 diagram 仓库。</p>
+        </li>
+        <li class="reveal">
+          <span class="t-year">2026</span>
+          <h3 class="t-title">转向 AI 编程工具</h3>
+          <p>pocketclaude、agentverdict、dsh-cuckoo 相继上线，从「让 AI 写代码」走到「让 AI 写的代码可验证、可远程控制、可接入自己的模型」。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Trazen · 把系统做稳，把想法做成能跑起来的东西。</span>
+    <span class="footer-links">
+      <a href="https://github.com/ty1972873004" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="#top">回到顶部 ↑</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav border on scroll */
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* reveal on scroll */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* active nav link */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + entry.target.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* project filter */
+  var filters = document.querySelectorAll('.filter');
+  var cards = document.querySelectorAll('.project');
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var value = btn.getAttribute('data-filter');
+      filters.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        card.classList.toggle('is-hidden', value !== 'all' && card.getAttribute('data-cat') !== value);
+      });
+    });
+  });
+
+  /* live repo count */
+  fetch('https://api.github.com/users/ty1972873004')
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (user) {
+      if (!user) return;
+      document.querySelectorAll('[data-live="repos"]').forEach(function (el) {
+        el.textContent = user.public_repos;
+      });
+    })
+    .catch(function () {});
+
+  /* terminal typewriter */
+  var body = document.getElementById('termBody');
+  if (!body) return;
+  var script = [
+    { cmd: 'whoami', out: ['Trazen — backend engineer · AI coding tools'] },
+    {
+      cmd: 'gh repo list --active',
+      out: [
+        ['agentverdict', 'acceptance receipts for AI agents'],
+        ['pocketclaude', 'control Claude Code from your pocket'],
+        ['dsh-cuckoo', 'capy models inside DSH'],
+        ['spring-cloud-oauth2', 'auth in microservices']
+      ]
+    }
+  ];
+  function el(tag, cls) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    return node;
+  }
+  function renderStatic() {
+    body.textContent = '';
+    script.forEach(function (block) {
+      var line = el('div', 'term-line');
+      var p = el('span', 'term-prompt'); p.textContent = '$ ';
+      var c = el('span', 'term-cmd'); c.textContent = block.cmd;
+      line.appendChild(p); line.appendChild(c);
+      body.appendChild(line);
+      block.out.forEach(function (out) {
+        var row = el('div', 'term-out');
+        if (Array.isArray(out)) {
+          var k = el('span', 'term-key'); k.textContent = out[0];
+          var v = el('span', 'term-val'); v.textContent = out[1];
+          row.appendChild(k); row.appendChild(v);
+        } else {
+          row.textContent = out;
+          row.classList.add('term-note');
+        }
+        body.appendChild(row);
+      });
+    });
+  }
+  if (reduce) { renderStatic(); return; }
+
+  function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+  async function run() {
+    for (;;) {
+      body.textContent = '';
+      for (var i = 0; i < script.length; i++) {
+        var block = script[i];
+        var line = el('div', 'term-line');
+        var p = el('span', 'term-prompt'); p.textContent = '$ ';
+        var c = el('span', 'term-cmd');
+        var caret = el('span', 'term-cursor');
+        line.appendChild(p); line.appendChild(c); line.appendChild(caret);
+        body.appendChild(line);
+        for (var j = 0; j < block.cmd.length; j++) {
+          c.textContent += block.cmd.charAt(j);
+          await sleep(42);
+        }
+        await sleep(240);
+        caret.remove();
+        for (var k = 0; k < block.out.length; k++) {
+          var out = block.out[k];
+          var row = el('div', 'term-out');
+          if (Array.isArray(out)) {
+            var key = el('span', 'term-key'); key.textContent = out[0];
+            var val = el('span', 'term-val'); val.textContent = out[1];
+            row.appendChild(key); row.appendChild(val);
+          } else {
+            row.textContent = out;
+            row.classList.add('term-note');
+          }
+          body.appendChild(row);
+          await sleep(95);
+        }
+        await sleep(760);
+      }
+      await sleep(3600);
+    }
+  }
+  run();
+})();
+</script>
+</body>
+</html>
